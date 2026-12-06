@@ -1183,6 +1183,12 @@
       min-height: 0;
       gap: clamp(9px, 1.4vh, 14px);
     }
+    .sheet-title-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: clamp(10px, 1.2vw, 16px);
+    }
     .sheet-title {
       margin: 0;
       padding-right: 12px;
@@ -1190,6 +1196,9 @@
       color: #252b24;
       transform: rotate(-1.1deg);
       transform-origin: left center;
+    }
+    .sheet-title--with-inline {
+      padding-right: 0;
     }
     .sheet-title--compact {
       font-size: clamp(19.5px, 2.08vw, 29.5px);
@@ -1221,16 +1230,25 @@
       transform: rotate(-0.55deg);
       white-space: pre-line;
     }
-
+    .sheet-badge--single-line {
+      max-width: 100%;
+      white-space: nowrap;
+      font-size: clamp(11.5px, 1.02vw, 13.8px);
+    }
+    .sheet-badge--inline {
+      padding: clamp(5px, 0.75vh, 8px) clamp(11px, 1.25vw, 15px);
+      transform: rotate(-0.8deg);
+      white-space: nowrap;
+    }
     .sheet-media-box {
       position: relative;
       flex: 1;
       min-height: 0;
       width: 100%;
-      border: 1.5px solid rgba(56, 58, 50, 0.38);
+      background: rgba(255, 253, 247, 0.88);
+      border: 1px solid rgba(72, 68, 56, 0.32);
       border-radius: 4px;
-      background: rgba(255, 253, 247, 0.72);
-      box-shadow: 3px 6px 14px rgba(48, 37, 21, 0.11);
+      box-shadow: 0 6px 16px rgba(48, 37, 21, 0.12);
       overflow: hidden;
       display: flex;
       align-items: center;
@@ -1248,6 +1266,39 @@
       transform-origin: center center;
     }
     .sheet-media-box.is-zoomable-board img { cursor: zoom-in; }
+    .sheet-media-box.is-zoomable-board.has-media-note {
+      padding-bottom: 26px;
+    }
+    .sheet-media-figure {
+      margin: 0;
+      padding: 8px;
+      max-width: 100%;
+      max-height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      justify-content: center;
+      min-height: 0;
+    }
+    .sheet-media-figure img {
+      display: block;
+      width: auto;
+      height: auto;
+      max-width: 100%;
+      max-height: 100%;
+      min-height: 0;
+      flex: 0 1 auto;
+      object-fit: contain;
+      padding: 0;
+    }
+    .sheet-media-note {
+      flex: 0 0 auto;
+      margin-top: 6px;
+      font: 400 clamp(11.5px, 1.02vw, 13.5px)/1.3 var(--typewriter);
+      color: #464c45;
+      text-align: right;
+      max-width: 100%;
+    }
 
     /* Magnifier Zoom Button in Bottom-Right Corner of Presentation Boards */
     .sheet-zoom-btn {
@@ -1313,14 +1364,38 @@
       font: 400 clamp(13.5px, 1.2vw, 15.5px)/1.68 var(--typewriter);
       color: #2b312c;
     }
-
-    /* ===============================================================
-       FULLSCREEN PRESENTATION BOARD LIGHTBOX (ZOOM & PAN)
-       =============================================================== */
+    .sheet-credits {
+      margin-top: clamp(2px, 0.6vh, 6px);
+      display: flex;
+      flex-direction: column;
+      gap: clamp(6px, 1vh, 10px);
+    }
+    .sheet-credits-divider {
+      width: 100%;
+      overflow: hidden;
+      white-space: nowrap;
+      user-select: none;
+      font: 400 clamp(12.5px, 1.1vw, 14.5px)/1 var(--typewriter);
+      letter-spacing: 0.14em;
+      color: rgba(43, 49, 44, 0.45);
+    }
+    .sheet-credits-text {
+      margin: 0;
+      font: 400 clamp(12.5px, 1.12vw, 14.5px)/1.62 var(--typewriter);
+      color: #353b36;
+      white-space: pre-line;
+    }
     .board-lightbox {
-      position: fixed; inset: 0; z-index: 65; display: none;
-      flex-direction: column; align-items: center; justify-content: center;
-      padding: 20px; background: rgba(24, 24, 21, 0.88); backdrop-filter: blur(6px);
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: rgba(24, 22, 19, 0.88);
+      backdrop-filter: blur(5px);
     }
     .board-lightbox.open { display: flex; }
     .board-lightbox-bar {
@@ -1462,8 +1537,13 @@
       .sheet-title { font-size: clamp(20px, 5vh, 28px); }
       .sheet-title--compact { font-size: clamp(15px, 3.7vh, 21px); }
       .sheet-badge { font-size: 11px; padding: 5px 10px; }
+      .sheet-badge--single-line { font-size: 10px; padding: 4px 8px; }
+      .sheet-media-box.is-zoomable-board.has-media-note { padding-bottom: 18px; }
+      .sheet-media-note { font-size: 10px; margin-top: 4px; }
       .sheet-subheading { font-size: clamp(18px, 4.2vh, 24px); }
       .sheet-paragraph { font-size: 12px; line-height: 1.52; }
+      .sheet-credits-divider { font-size: 11px; }
+      .sheet-credits-text { font-size: 11px; line-height: 1.48; }
     }
 
     @media (max-width: 900px) and (orientation: portrait) and (pointer: coarse) {
@@ -1719,7 +1799,10 @@ It is a pleasure to have you in the next chapter!</p>
       <button type="button" class="sheet-close" id="sheetCloseBtn" aria-label="Close project details">×</button>
       <div class="sheet-grid">
         <div class="sheet-left">
-          <h2 class="sheet-title" id="sheetTitle">Project Title</h2>
+          <div class="sheet-title-row">
+            <h2 class="sheet-title" id="sheetTitle">Project Title</h2>
+            <span class="sheet-badge sheet-badge--inline" id="sheetInlineBadge" hidden></span>
+          </div>
           <div class="sheet-badge" id="sheetBadge" hidden></div>
           <div class="sheet-media-box" id="sheetMediaBox"></div>
         </div>
@@ -1799,7 +1882,8 @@ It is a pleasure to have you in the next chapter!</p>
               heading: 'Execution',
               text: 'We founded own bi.monthly to accompany lonely young people to learn enjoying solitude. Through thoughtfully curated articles and chapters, our magazine offered an immersive and sustained emotional experience, while daily social media posts shared fresh perspectives on solitude and practical advice for spending time alone.'
             }
-          ]
+          ],
+          credits: 'Credits: own bi.monthly founding team\n- My Role: Co-founder, content & marketing'
         },
         {
           id: 'osmanthus-tea',
@@ -1820,7 +1904,8 @@ It is a pleasure to have you in the next chapter!</p>
               heading: 'Execution',
               text: 'Exploring the village\'s history, we discovered that the osmanthus trees scattered across its mountains were once used to produce a forgotten local speciality: osmanthus tea. After researching Taiwan\'s tea market and emerging trends, we launched a local brand centred on this century-old floral tea, helping Yong-An move beyond traditional oolong competition and reach new consumers.'
             }
-          ]
+          ],
+          credits: 'Credits: 龜鄉永安一碇紅2.0 team\n- My Role: Marketing team lead'
         }
       ],
       'playful-works': [
@@ -1842,7 +1927,8 @@ It is a pleasure to have you in the next chapter!</p>
               heading: 'Idea',
               text: 'Lung health is complex, and its problems are often invisible, making early screening feel unnecessary. To make the issue relatable, we borrowed the concept of “Qi” from Kung Fu. In Chinese, “Qi” means both air and vital energy. Even a Kung Fu master cannot perform a single move without enough Qi. We turned this cultural insight into an interactive website, allowing people to experience firsthand the limitations of poor lung capacity.'
             }
-          ]
+          ],
+          credits: 'Credits:\n- Strategist, ideation & copywriter: Liu Chien-Wen\n- Designer: 林庭奕\n- Engineer: 鄭宇傑'
         },
         {
           id: 'oreo-cosmic',
@@ -1851,6 +1937,7 @@ It is a pleasure to have you in the next chapter!</p>
           polaroidSecondary: 'assets/OREO COSMIC RADIO WAVE Polaroid.PNG',
           mediaType: 'image',
           detailMedia: 'assets/OREO Cosmic Wave.jpg',
+          mediaNote: 'Conceptual proposal, not produced.',
           badge: 'Selected by the client from submissions across VML’s APAC offices.',
           copyBlocks: [
             {
@@ -1865,7 +1952,8 @@ It is a pleasure to have you in the next chapter!</p>
               heading: 'Idea',
               text: 'We added a wishing QR code to Oreo packaging, letting consumers submit their dreams to be transmitted into space through an Oreo-shaped radio telescope, with the entire process livestreamed for everyone on Earth to witness.'
             }
-          ]
+          ],
+          credits: 'Credits: VML Taipei\n- My Role: Copywriter, ideation'
         },
         {
           id: 'combat-song',
@@ -1888,7 +1976,8 @@ It is a pleasure to have you in the next chapter!</p>
               heading: 'Idea',
               text: 'We teamed up with Power Station, one of Taiwan’s most energetic pop duos, to create an irresistibly catchy commercial jingle embedded with alpha waves. The goal? Make viewers remember Combat 200P EX and feel energized just by watching the ad.'
             }
-          ]
+          ],
+          credits: 'Credits: VML Taipei\n- My Role: Copywriter, ideation'
         },
         {
           id: 'dear-hollywood',
@@ -1899,7 +1988,9 @@ It is a pleasure to have you in the next chapter!</p>
           mediaType: 'image',
           detailMedia: 'assets/2025 New Star_presentation board.jpg',
           enableZoomMagnifier: true,
-          badge: '2025 MAD STARS NEW STARS\nChairperson’s Special Award',
+          mediaNote: 'Conceptual proposal, not produced.',
+          badge: '2025 MAD STARS NEW STARS Chairperson\u2019s Special Award',
+          singleLineBadge: true,
           copyBlocks: [
             {
               heading: 'Brief',
@@ -1909,13 +2000,15 @@ It is a pleasure to have you in the next chapter!</p>
               heading: 'Idea',
               text: 'We started by questioning why people fear things. We realized that many fears are learned rather than experienced. Long before most people encountered AI firsthand, Hollywood had already cast it as a villain threatening humanity. That hardly seemed fair to AI! So we decided to give AI a voice of its own, hosting a press conference where it could defend itself, explain its intentions, and show how it could improve everyday life.'
             }
-          ]
+          ],
+          credits: 'Credits:\n- Strategist, ideation & copywriter: Liu Chien-Wen\n- Ideation & designer: 王珍妮'
         }
       ],
       'thoughtful-dreams': [
         {
           id: 'emo-together',
           name: 'EmoTogether',
+          inlineBadge: 'Prototype',
           cloudPrimary: 'assets/EmoTogether_cloud.png',
           cloudSecondary: 'assets/EmoTogether_cloud.PNG',
           mediaType: 'embed',
@@ -1934,7 +2027,8 @@ It is a pleasure to have you in the next chapter!</p>
               heading: 'Experiment',
               text: 'Emotions are deeply personal yet universally shared. I used AI to create music inspired by expressions of joy, anger, and sadness from musicians worldwide. By responding to users’ facial expressions with corresponding music, AI becomes a bridge to others who share their feelings.'
             }
-          ]
+          ],
+          credits: 'Credits: Totally myself, it\'s a solo project.'
         },
         {
           id: 'memory-line',
@@ -1944,6 +2038,7 @@ It is a pleasure to have you in the next chapter!</p>
           mediaType: 'image',
           detailMedia: 'assets/2024 創意戰鬥營_presentation board.jpg',
           enableZoomMagnifier: true,
+          mediaNote: 'Conceptual proposal, not produced.',
           badge: '2024 DigiAsia × 4A Taiwan Youth Competition 1st Place',
           copyBlocks: [
             {
@@ -1954,7 +2049,8 @@ It is a pleasure to have you in the next chapter!</p>
               heading: 'Idea',
               text: 'AI should do more than improve efficiency. It should extend the reach of creativity to people often overlooked. In Taiwan, dementia is increasingly common. While regular conversation can help maintain communication abilities, not every family can afford daily therapy or provide constant companionship. We envisioned an AI companion that engages older adults with dementia in guided daily conversations, making cognitive and language stimulation more accessible to families who need it most.'
             }
-          ]
+          ],
+          credits: 'Credits:\n- Strategist, ideation & copywriter: Liu Chien-Wen\n- Designer: 王珍妮'
         },
         {
           id: 'being-here',
@@ -1963,6 +2059,7 @@ It is a pleasure to have you in the next chapter!</p>
           cloudSecondary: 'assets/Being Here_cloud.PNG',
           mediaType: 'image',
           detailMedia: 'assets/Being Here.jpg',
+          mediaNote: 'Conceptual proposal, not produced yet.',
           badge: '',
           copyBlocks: [
             {
@@ -1977,7 +2074,8 @@ It is a pleasure to have you in the next chapter!</p>
               heading: 'Idea',
               text: 'Using AI simulations to help parents imagine the support their children might need at future milestones, such as turning 18, graduating, or getting married. Parents can then record personal messages in advance, delivered when those moments finally arrive.'
             }
-          ]
+          ],
+          credits: 'Credits: Totally myself, it\'s a solo project.'
         }
       ]
     };
@@ -2128,6 +2226,7 @@ It is a pleasure to have you in the next chapter!</p>
       detailDialog: document.getElementById('projectDetailDialog'),
       sheetCloseBtn: document.getElementById('sheetCloseBtn'),
       sheetTitle: document.getElementById('sheetTitle'),
+      sheetInlineBadge: document.getElementById('sheetInlineBadge'),
       sheetBadge: document.getElementById('sheetBadge'),
       sheetMediaBox: document.getElementById('sheetMediaBox'),
       sheetRight: document.getElementById('sheetRight'),
@@ -2692,18 +2791,31 @@ It is a pleasure to have you in the next chapter!</p>
 
       ui.sheetTitle.textContent = item.name;
       ui.sheetTitle.classList.toggle('sheet-title--compact', Boolean(item.compactTitle));
+      ui.sheetTitle.classList.toggle('sheet-title--with-inline', Boolean(item.inlineBadge));
+
+      if (item.inlineBadge) {
+        ui.sheetInlineBadge.textContent = item.inlineBadge;
+        ui.sheetInlineBadge.hidden = false;
+        ui.sheetInlineBadge.style.display = '';
+      } else {
+        ui.sheetInlineBadge.textContent = '';
+        ui.sheetInlineBadge.hidden = true;
+        ui.sheetInlineBadge.style.display = 'none';
+      }
 
       if (item.badge) {
         ui.sheetBadge.textContent = item.badge;
+        ui.sheetBadge.classList.toggle('sheet-badge--single-line', Boolean(item.singleLineBadge));
         ui.sheetBadge.hidden = false;
         ui.sheetBadge.style.display = '';
       } else {
         ui.sheetBadge.textContent = '';
+        ui.sheetBadge.classList.remove('sheet-badge--single-line');
         ui.sheetBadge.hidden = true;
         ui.sheetBadge.style.display = 'none';
       }
 
-      ui.sheetMediaBox.classList.remove('is-zoomable-board');
+      ui.sheetMediaBox.classList.remove('is-zoomable-board', 'has-media-note');
       if (item.mediaType === 'video') {
         ui.sheetMediaBox.innerHTML = `<video controls playsinline preload="metadata" src="${escapeHTML(item.detailMedia)}"></video>`;
       } else if (item.mediaType === 'embed') {
@@ -2724,7 +2836,15 @@ It is a pleasure to have you in the next chapter!</p>
           : '';
         if (item.enableZoomMagnifier) ui.sheetMediaBox.classList.add('is-zoomable-board');
 
-        ui.sheetMediaBox.innerHTML = `<img src="${src}" data-alt-src="${altSrc}"${zoomClass} alt="${escapeHTML(item.name)}" />${zoomBtnHTML}`;
+        if (item.mediaNote) {
+          ui.sheetMediaBox.classList.add('has-media-note');
+          ui.sheetMediaBox.innerHTML = `<figure class="sheet-media-figure">
+            <img src="${src}" data-alt-src="${altSrc}"${zoomClass} alt="${escapeHTML(item.name)}" />
+            <figcaption class="sheet-media-note">${escapeHTML(item.mediaNote)}</figcaption>
+          </figure>${zoomBtnHTML}`;
+        } else {
+          ui.sheetMediaBox.innerHTML = `<img src="${src}" data-alt-src="${altSrc}"${zoomClass} alt="${escapeHTML(item.name)}" />${zoomBtnHTML}`;
+        }
         const imgEl = ui.sheetMediaBox.querySelector('img');
         if (imgEl) {
           imgEl.addEventListener('error', function handleSheetImgErr() {
@@ -2747,12 +2867,19 @@ It is a pleasure to have you in the next chapter!</p>
         }
       }
 
-      ui.sheetRight.innerHTML = (item.copyBlocks || []).map(block => `
+      const sectionsHTML = (item.copyBlocks || []).map(block => `
         <section class="sheet-section-block">
           <h3 class="sheet-subheading">${escapeHTML(block.heading)}</h3>
           <p class="sheet-paragraph">${escapeHTML(block.text)}</p>
         </section>
       `).join('');
+      const creditsHTML = item.credits
+        ? `<div class="sheet-credits">
+            <div class="sheet-credits-divider" aria-hidden="true">------------------------------------------------------------</div>
+            <p class="sheet-credits-text">${escapeHTML(item.credits)}</p>
+          </div>`
+        : '';
+      ui.sheetRight.innerHTML = sectionsHTML + creditsHTML;
       ui.sheetRight.scrollTop = 0;
 
       ui.detailDialog.classList.add('open');
